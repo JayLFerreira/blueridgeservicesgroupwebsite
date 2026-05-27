@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Blue Ridge Services Group — Reliable Operational Services</title>
+<meta name="description" content="Blue Ridge Services Group delivers dependable service solutions supporting government agencies, municipalities, commercial organizations, and infrastructure operations." />
+<link rel="icon" type="image/png" href="assets/blue-ridge-logo.png" />
+<link rel="apple-touch-icon" href="assets/blue-ridge-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy-900: #061327;
+    --navy-800: #0a1c3a;
+    --navy-700: #0e2547;
+    --navy-600: #15315a;
+    --steel-500: #4a8fd9;
+    --steel-400: #6ea4df;
+    --steel-200: #b8cfe5;
+    --steel-100: #dee9f4;
+    --cream: #f5f2ec;
+    --paper: #fbfaf7;
+    --white: #ffffff;
+    --ink-900: #0c1320;
+    --ink-700: #2a3344;
+    --ink-500: #5b6675;
+    --ink-400: #8390a0;
+    --rule: #e6e3dc;
+    --rule-dark: rgba(255,255,255,0.12);
+    --max: 1240px;
+    --pad: clamp(20px, 4vw, 56px);
+    --radius: 4px;
+    --shadow-soft: 0 1px 2px rgba(8,23,46,0.04), 0 8px 24px rgba(8,23,46,0.06);
+    --shadow-card: 0 1px 0 rgba(8,23,46,0.04), 0 1px 2px rgba(8,23,46,0.05);
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Schibsted Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-700);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,h2,h3,h4 {
+    font-family: "Schibsted Grotesk", "Helvetica Neue", sans-serif;
+    color: var(--ink-900);
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    margin: 0;
+  }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  .container { width: 100%; max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--steel-500);
+  }
+  .eyebrow::before {
+    content:""; width: 28px; height: 1px; background: currentColor; display: inline-block;
+  }
+  .eyebrow.on-dark { color: var(--steel-400); }
+
+  /* ---------- HEADER ---------- */
+  header.site {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(6,19,39,0.92);
+    backdrop-filter: saturate(1.2) blur(12px);
+    -webkit-backdrop-filter: saturate(1.2) blur(12px);
+    color: var(--white);
+    border-bottom: 1px solid var(--rule-dark);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--white);
+  }
+  .brand img { width: 36px; height: 36px; border-radius: 50%; }
+  .brand .wm {
+    display: flex; flex-direction: column; line-height: 1.05;
+  }
+  .brand .wm b { font-weight: 700; letter-spacing: 0.01em; font-size: 14px; }
+  .brand .wm span { font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--steel-200); }
+
+  nav.primary { display: flex; align-items: center; gap: 36px; }
+  nav.primary a {
+    font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.78);
+    transition: color .2s var(--ease);
+    position: relative; padding: 6px 0;
+  }
+  nav.primary a:hover { color: var(--white); }
+  nav.primary a::after {
+    content:""; position:absolute; left:0; right:0; bottom: 0; height: 1px;
+    background: var(--steel-500);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .25s var(--ease);
+  }
+  nav.primary a:hover::after { transform: scaleX(1); }
+
+  .header-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 38px; padding: 0 16px;
+    background: var(--white); color: var(--navy-800);
+    border-radius: var(--radius);
+    font-size: 13px; font-weight: 600;
+    white-space: nowrap;
+    transition: background .2s var(--ease), transform .2s var(--ease);
+  }
+  .header-cta:hover { background: var(--steel-100); }
+  .header-cta svg { width: 12px; height: 12px; }
+
+  .menu-toggle { display: none; background: none; border: 0; color: var(--white); padding: 8px; cursor: pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(74,143,217,0.20), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(74,143,217,0.10), transparent 60%),
+      linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+    color: var(--white);
+    overflow: hidden;
+  }
+  .hero::before {
+    content:""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+    padding-top: clamp(64px, 9vw, 120px);
+    padding-bottom: clamp(80px, 10vw, 140px);
+  }
+  .hero h1 {
+    color: var(--white);
+    font-size: clamp(40px, 5.4vw, 68px);
+    line-height: 1.04;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-top: 22px;
+    text-wrap: pretty;
+  }
+  .hero h1 em {
+    font-family: "Newsreader", serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--steel-400);
+  }
+  .hero p.lead {
+    margin-top: 24px;
+    font-size: clamp(16px, 1.25vw, 18px);
+    color: rgba(255,255,255,0.74);
+    max-width: 52ch;
+    line-height: 1.6;
+  }
+  .cta-row {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-top: 36px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 50px; padding: 0 22px;
+    border-radius: var(--radius);
+    font-size: 14.5px; font-weight: 600;
+    border: 0; cursor: pointer;
+    transition: transform .15s var(--ease), background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+    font-family: inherit;
+  }
+  .btn svg { width: 14px; height: 14px; transition: transform .2s var(--ease); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn-primary { background: var(--steel-500); color: var(--white); }
+  .btn-primary:hover { background: var(--steel-400); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6); }
+  .btn-dark { background: var(--navy-800); color: var(--white); }
+  .btn-dark:hover { background: var(--navy-700); }
+
+  .email-pill {
+    margin-top: 36px;
+    display: inline-flex; align-items: center; gap: 14px;
+    padding: 10px 14px 10px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white);
+    font-size: 14px;
+    transition: background .2s var(--ease);
+  }
+  .email-pill:hover { background: rgba(255,255,255,0.10); }
+  .email-pill .dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--steel-500); color: var(--white);
+    display: grid; place-items: center;
+  }
+  .email-pill .dot svg { width: 13px; height: 13px; }
+  .email-pill code { font-family: inherit; color: rgba(255,255,255,0.92); letter-spacing: 0.01em; }
+
+  /* hero right: logo medallion + meta strip */
+  .hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .medallion {
+    position: relative;
+    width: min(440px, 100%);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 38%, rgba(74,143,217,0.18) 0%, transparent 55%),
+      conic-gradient(from 220deg, rgba(255,255,255,0.05), rgba(255,255,255,0.0) 30%, rgba(74,143,217,0.10) 60%, rgba(255,255,255,0.05));
+    display: grid; place-items: center;
+    isolation: isolate;
+  }
+  .medallion::before, .medallion::after {
+    content:""; position:absolute; inset:0; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .medallion::after { inset: -22px; border-color: rgba(255,255,255,0.05); }
+  .medallion .rings {
+    position:absolute; inset: -56px; border-radius: 50%;
+    border: 1px dashed rgba(255,255,255,0.06);
+    animation: spin 60s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .medallion img {
+    width: 78%; height: 78%; object-fit: contain;
+    border-radius: 50%;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  .hero-meta {
+    position: absolute;
+    left: 50%; bottom: -28px;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 16px;
+    background: var(--navy-700);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 999px;
+    font-size: 12.5px; color: rgba(255,255,255,0.85);
+    white-space: nowrap;
+  }
+  .hero-meta .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #6FE3A4; box-shadow: 0 0 0 0 rgba(111,227,164,0.6);
+    animation: pulse 2s var(--ease) infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(111,227,164,0.6);}
+    70% { box-shadow: 0 0 0 10px rgba(111,227,164,0);}
+    100% { box-shadow: 0 0 0 0 rgba(111,227,164,0);}
+  }
+  .hero-meta .sep { width: 1px; height: 14px; background: rgba(255,255,255,0.18); }
+
+  /* trust strip */
+  .trust-strip {
+    position: relative;
+    background: var(--navy-900);
+    border-top: 1px solid var(--rule-dark);
+    color: rgba(255,255,255,0.5);
+  }
+  .trust-strip .container {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; padding-top: 22px; padding-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .trust-strip .label {
+    font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--steel-200);
+  }
+  .trust-strip .badges {
+    display: flex; align-items: center; gap: 36px; flex-wrap: wrap;
+    font-size: 13px; color: rgba(255,255,255,0.62); font-weight: 500; letter-spacing: 0.04em;
+  }
+  .trust-strip .badges span { display: inline-flex; align-items: center; gap: 8px; }
+  .trust-strip .badges b { color: var(--white); font-weight: 600; font-feature-settings: "tnum"; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: clamp(80px, 9vw, 132px) 0; position: relative; }
+  .section-head {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px;
+    margin-bottom: 56px;
+    align-items: end;
+  }
+  .section-head h2 {
+    font-size: clamp(32px, 3.4vw, 48px);
+    line-height: 1.08; letter-spacing: -0.022em;
+    max-width: 18ch;
+  }
+  .section-head p { color: var(--ink-500); max-width: 56ch; font-size: 16.5px; line-height: 1.6; }
+
+  /* ---------- SERVICES ---------- */
+  .services {
+    background: var(--paper);
+  }
+  .grid-services {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .svc {
+    padding: 36px 32px 40px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+    position: relative;
+    transition: background .25s var(--ease);
+  }
+  .svc:hover { background: var(--white); }
+  .svc .num {
+    display: inline-block;
+    font-size: 11.5px; letter-spacing: 0.2em; color: var(--ink-400);
+    font-feature-settings: "tnum";
+    margin-bottom: 28px;
+  }
+  .svc h3 {
+    font-size: 22px; letter-spacing: -0.012em; font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .svc p { color: var(--ink-500); font-size: 15px; line-height: 1.6; }
+  .svc .icon {
+    width: 44px; height: 44px;
+    border-radius: 6px;
+    background: var(--navy-800);
+    color: var(--steel-400);
+    display: grid; place-items: center;
+    margin-bottom: 24px;
+    transition: background .25s var(--ease), color .25s var(--ease);
+  }
+  .svc:hover .icon { background: var(--steel-500); color: var(--white); }
+  .svc .icon svg { width: 20px; height: 20px; }
+  .svc .arrow {
+    position: absolute; right: 28px; top: 32px;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center;
+    color: var(--ink-400);
+    opacity: 0; transform: translate(-6px, 6px);
+    transition: all .25s var(--ease);
+  }
+  .svc:hover .arrow { opacity: 1; transform: translate(0,0); color: var(--steel-500); }
+  .svc .arrow svg { width: 14px; height: 14px; }
+
+  /* ---------- CAPABILITIES ---------- */
+  .capabilities {
+    background: var(--navy-900);
+    color: var(--white);
+    overflow: hidden;
+  }
+  .capabilities::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(800px 400px at 90% 0%, rgba(74,143,217,0.14), transparent 60%),
+      radial-gradient(700px 400px at -10% 100%, rgba(74,143,217,0.10), transparent 60%);
+  }
+  .capabilities .section-head h2 { color: var(--white); }
+  .capabilities .section-head p { color: rgba(255,255,255,0.66); }
+  .cap-grid {
+    position: relative;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .cap {
+    background: var(--navy-900);
+    padding: 32px 28px 36px;
+    display: flex; flex-direction: column; gap: 14px;
+    transition: background .25s var(--ease);
+  }
+  .cap:hover { background: var(--navy-800); }
+  .cap .idx {
+    font-family: "Newsreader", serif;
+    font-style: italic; font-weight: 500;
+    font-size: 28px; color: var(--steel-400);
+    line-height: 1;
+  }
+  .cap h4 { color: var(--white); font-size: 18px; font-weight: 600; letter-spacing: -0.005em; }
+  .cap p { color: rgba(255,255,255,0.66); font-size: 14.5px; line-height: 1.6; }
+
+  /* stats */
+  .stats {
+    margin-top: 72px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.10);
+  }
+  .stat {
+    padding: 32px 0 0;
+    border-right: 1px solid rgba(255,255,255,0.10);
+    padding-right: 24px;
+  }
+  .stat:last-child { border-right: 0; }
+  .stat .k {
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 600; color: var(--white);
+    letter-spacing: -0.03em; line-height: 1;
+    font-feature-settings: "tnum";
+  }
+  .stat .k em { font-family: "Newsreader", serif; font-style: italic; color: var(--steel-400); font-weight: 500; }
+  .stat .v { margin-top: 10px; color: rgba(255,255,255,0.65); font-size: 13.5px; letter-spacing: 0.02em; }
+
+  /* ---------- ABOUT ---------- */
+  .about {
+    background: var(--cream);
+  }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+  .about-left h2 {
+    font-size: clamp(34px, 3.6vw, 52px);
+    line-height: 1.06; letter-spacing: -0.024em;
+  }
+  .about-left h2 em {
+    font-family: "Newsreader", serif; font-style: italic;
+    color: var(--steel-500); font-weight: 500;
+  }
+  .about-right { padding-top: 14px; }
+  .about-right p {
+    font-size: 17px; line-height: 1.7;
+    color: var(--ink-700);
+    margin-bottom: 22px;
+    max-width: 62ch;
+  }
+  .about-right p.kicker {
+    font-family: "Newsreader", serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--navy-800);
+    line-height: 1.45;
+    padding-left: 18px;
+    border-left: 2px solid var(--steel-500);
+    margin-bottom: 28px;
+  }
+  .about-signoff {
+    display: flex; align-items: center; gap: 14px;
+    margin-top: 28px;
+    color: var(--ink-500); font-size: 13.5px;
+  }
+  .about-signoff .seal {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--navy-800); color: var(--steel-400);
+    display: grid; place-items: center;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact {
+    background: var(--paper);
+    position: relative;
+  }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+  .contact-info h2 {
+    font-size: clamp(34px, 3.6vw, 48px);
+    line-height: 1.08; letter-spacing: -0.022em;
+  }
+  .contact-info > p {
+    margin-top: 18px; max-width: 44ch;
+    color: var(--ink-500); font-size: 16px; line-height: 1.6;
+  }
+  .contact-card {
+    margin-top: 36px;
+    padding: 28px;
+    background: var(--navy-900);
+    color: var(--white);
+    border-radius: var(--radius);
+  }
+  .contact-card .row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  .contact-card .row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .contact-card .row:first-child { padding-top: 0; }
+  .contact-card .ico {
+    width: 36px; height: 36px; border-radius: 6px;
+    background: rgba(255,255,255,0.06);
+    color: var(--steel-400);
+    display: grid; place-items: center; flex: none;
+  }
+  .contact-card .ico svg { width: 16px; height: 16px; }
+  .contact-card .lbl {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55); margin-bottom: 4px;
+  }
+  .contact-card .val { font-size: 14.5px; color: var(--white); font-weight: 500; }
+  .contact-card a.val:hover { color: var(--steel-400); }
+
+  form.lead-form {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: clamp(28px, 3vw, 40px);
+    box-shadow: var(--shadow-card);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .field label {
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .field input, .field textarea {
+    appearance: none; border: 0; outline: 0;
+    background: transparent;
+    font-family: inherit; font-size: 15px; color: var(--ink-900);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color .2s var(--ease);
+    resize: vertical;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: var(--ink-400); }
+  .field input:focus, .field textarea:focus { border-bottom-color: var(--navy-800); }
+  .field.invalid input, .field.invalid textarea { border-bottom-color: #c5462e; }
+  .field .err { font-size: 12px; color: #c5462e; display: none; letter-spacing: 0; text-transform: none; font-weight: 500; }
+  .field.invalid .err { display: block; }
+  .form-foot {
+    margin-top: 8px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .form-foot small { color: var(--ink-400); font-size: 12.5px; max-width: 36ch; line-height: 1.5; }
+  .form-success {
+    display: none;
+    padding: 16px 18px;
+    background: #eaf4ec; color: #1e5a32;
+    border: 1px solid #c8e3cf;
+    border-radius: var(--radius);
+    font-size: 14px; margin-top: 18px;
+  }
+  .form-success.show { display: block; }
+
+  /* ---------- FOOTER ---------- */
+  footer.site {
+    background: var(--navy-900);
+    color: rgba(255,255,255,0.65);
+    padding: 64px 0 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .foot-top {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .foot-brand { display: flex; align-items: center; gap: 14px; color: var(--white); }
+  .foot-brand img { width: 56px; height: 56px; border-radius: 50%; }
+  .foot-brand .wm b { font-size: 17px; font-weight: 700; color: var(--white); letter-spacing: 0.005em; }
+  .foot-brand .wm span { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--steel-200); display: block; margin-top: 4px; }
+  .foot-tag { margin-top: 18px; max-width: 38ch; font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+  .foot-col h5 {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--steel-200); font-weight: 600; margin-bottom: 18px;
+  }
+  .foot-col a { display: block; font-size: 14px; color: rgba(255,255,255,0.7); padding: 6px 0; transition: color .2s var(--ease); }
+  .foot-col a:hover { color: var(--white); }
+  .foot-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+    padding-top: 28px;
+    font-size: 12.5px; color: rgba(255,255,255,0.45);
+  }
+  .foot-bottom .codes { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; letter-spacing: 0.04em; }
+  .foot-bottom .codes b { color: rgba(255,255,255,0.7); font-weight: 600; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1000px) {
+    nav.primary { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .hero-inner { grid-template-columns: 1fr; padding-top: 56px; padding-bottom: 100px; }
+    .hero-art { order: -1; }
+    .medallion { width: min(320px, 80%); }
+    .section-head { grid-template-columns: 1fr; gap: 16px; }
+    .grid-services { grid-template-columns: repeat(2, 1fr); }
+    .cap-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2n) { border-right: 0; }
+    .stat:nth-child(n+3) { padding-top: 24px; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; }
+    .foot-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    .header-cta span.t { display: none; }
+    .grid-services { grid-template-columns: 1fr; }
+    .cap-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.10); padding: 24px 0; }
+    .stat:last-child { border-bottom: 0; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .foot-top { grid-template-columns: 1fr; }
+    .trust-strip .container { justify-content: flex-start; }
+  }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site">
+  <div class="container nav">
+    <a href="#top" class="brand" aria-label="Blue Ridge Services Group home">
+      <img src="assets/blue-ridge-logo.png" alt="" />
+      <div class="wm">
+        <b>Blue Ridge</b>
+        <span>Services Group</span>
+      </div>
+    </a>
+    <nav class="primary" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="header-cta">
+      <span class="t">Request a Capabilities Brief</span>
+      <span style="display:none" class="m">Contact</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h16M3 11h16M3 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<main id="top">
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow on-dark">EST. — Operational Service Solutions</span>
+      <h1>Reliable Operational Services <br/>Across <em>Public &amp; Private</em> Sectors</h1>
+      <p class="lead">
+        Blue Ridge Services Group delivers dependable service solutions supporting
+        government agencies, municipalities, commercial organizations, and infrastructure
+        operations — built on responsiveness, accountability, and consistent execution.
+      </p>
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary">
+          Contact Us
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a href="#capabilities" class="btn btn-ghost">
+          Capabilities
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+      <a href="mailto:contracts@BlueRidgeServicesGroup.com" class="email-pill">
+        <span class="dot">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h12v8H2zM2 4l6 5 6-5"/></svg>
+        </span>
+        <code>contracts@BlueRidgeServicesGroup.com</code>
+      </a>
+    </div>
+    <div class="hero-art">
+      <div class="medallion">
+        <div class="rings" aria-hidden="true"></div>
+        <img src="assets/blue-ridge-logo.png" alt="Blue Ridge Services Group seal" />
+        <div class="hero-meta">
+          <span class="pulse"></span>
+          <span>Accepting RFP &amp; RFQ Inquiries</span>
+          <span class="sep"></span>
+          <span>SAM.gov Ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- trust strip -->
+  <div class="trust-strip">
+    <div class="container">
+      <span class="label">Operating Posture</span>
+      <div class="badges">
+        <span><b>Federal</b> Contracting</span>
+        <span><b>State &amp; Local</b> Government</span>
+        <span><b>Municipal</b> Services</span>
+        <span><b>Commercial</b> Enterprise</span>
+        <span><b>Infrastructure</b> Operations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Services</span>
+        <h2 style="margin-top:18px">A broad service portfolio, delivered with discipline.</h2>
+      </div>
+      <p>
+        We support recurring operations and project-based engagements across a wide range of
+        environments. Engagements are scoped to fit the contract — from single-site support
+        to coordinated, multi-location delivery.
+      </p>
+    </div>
+
+    <div class="grid-services reveal">
+      <article class="svc">
+        <div class="num">01 / Operations</div>
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-7h6v7"/></svg>
+        </div>
+        <h3>Facilities Support</h3>
+        <p>Day-to-day operational support for buildings, sites, and facility-wide programs across distributed portfolios.</p>
+        <div class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </article>
+      <article class="svc">
+        <div class="num">02 / Operations</div>
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M7 13h6M7 17h10"/></svg>
+        </div>
+        <h3>Administrative Services</h3>
+        <p>Back-office, records, scheduling, and coordination support that keeps programs and contracts running cleanly.</p>
+        <div class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </article>
+      <article class="svc">
+        <div class="num">03 / Operations</div>
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-5h6v5"/></svg>
+        </div>
+        <h3>Site Operations</h3>
+        <p>On-site teams supporting day-to-day execution, compliance routines, and continuity for active operational environments.</p>
+        <div class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </article>
+      <article class="svc">
+        <div class="num">04 / Operations</div>
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3z"/><path d="M14 10h5l2 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        </div>
+        <h3>Logistics Coordination</h3>
+        <p>Movement, staging, and resource coordination across schedules, locations, and contract milestones.</p>
+        <div class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </article>
+      <article class="svc">
+        <div class="num">05 / Operations</div>
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+        </div>
+        <h3>Field Services</h3>
+        <p>Mobile and dispatched teams supporting recurring or scheduled work at distributed client locations.</p>
+        <div class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </article>
+      <article class="svc">
+        <div class="num">06 / Operations</div>
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M14 19c0-2.5 1.8-5 4-5s3 1.6 3 4"/></svg>
+        </div>
+        <h3>Vendor &amp; Subcontractor Management</h3>
+        <p>Sourcing, oversight, and performance management of partner organizations across a delivery network.</p>
+        <div class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities" class="capabilities">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow on-dark">Capabilities</span>
+        <h2 style="margin-top:18px">Built to operate where reliability is the contract.</h2>
+      </div>
+      <p>
+        Our capabilities are structured to flex across contract size, sector, and geography —
+        supporting both standing programs and short-cycle, project-based engagements.
+      </p>
+    </div>
+
+    <div class="cap-grid reveal">
+      <div class="cap">
+        <div class="idx">i.</div>
+        <h4>Operational Coordination</h4>
+        <p>Standing programs, escalation paths, and execution rhythms that hold up under audit and inspection.</p>
+      </div>
+      <div class="cap">
+        <div class="idx">ii.</div>
+        <h4>Project Support</h4>
+        <p>Bounded engagements with defined scope, schedule, and reporting — delivered to the agreed milestones.</p>
+      </div>
+      <div class="cap">
+        <div class="idx">iii.</div>
+        <h4>Service Delivery</h4>
+        <p>Repeatable service models tuned to the client's environment, with clear performance reporting.</p>
+      </div>
+      <div class="cap">
+        <div class="idx">iv.</div>
+        <h4>Multi-Vendor Management</h4>
+        <p>Coordinated oversight of subcontractors and partners so the prime relationship stays accountable.</p>
+      </div>
+      <div class="cap">
+        <div class="idx">v.</div>
+        <h4>Scalable Support Services</h4>
+        <p>Capacity that scales up for surge work and down for steady-state operations without losing continuity.</p>
+      </div>
+      <div class="cap">
+        <div class="idx">vi.</div>
+        <h4>Government &amp; Commercial</h4>
+        <p>Comfortable across federal, state, municipal, and commercial environments — and the documentation each requires.</p>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat">
+        <div class="k">Multi<em>-sector</em></div>
+        <div class="v">Public &amp; private engagements</div>
+      </div>
+      <div class="stat">
+        <div class="k">24<em>/</em>7</div>
+        <div class="v">Operational availability</div>
+      </div>
+      <div class="stat">
+        <div class="k">SAM<em>.gov</em></div>
+        <div class="v">Registration-ready posture</div>
+      </div>
+      <div class="stat">
+        <div class="k">Nationwide</div>
+        <div class="v">Service delivery footprint</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="container about-inner">
+    <div class="about-left reveal">
+      <span class="eyebrow">About</span>
+      <h2 style="margin-top:18px">Quietly <em>operational.</em> Consistently dependable.</h2>
+    </div>
+    <div class="about-right reveal">
+      <p class="kicker">
+        Blue Ridge Services Group provides operational and support services for public and
+        private sector organizations with a focus on professionalism, responsiveness, and
+        reliable execution.
+      </p>
+      <p>
+        We are organized around the work — not the marketing. Our teams are structured to
+        understand the requirements of the contract, mobilize quickly, and deliver against
+        documented commitments. We measure ourselves on continuity, follow-through, and the
+        quality of the next conversation we have with our clients.
+      </p>
+      <p>
+        Our intentionally broad portfolio lets us serve a wide range of agencies and
+        organizations — from facility-level support to coordinated, multi-vendor service
+        delivery across distributed sites.
+      </p>
+      <div class="about-signoff">
+        <div class="seal">BR<br/></div>
+        <div>
+          <div style="color:var(--ink-900); font-weight:600; font-size:14px;">Blue Ridge Services Group LLC</div>
+          <div>Operational service solutions · Public &amp; private sector</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container contact-inner">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Contact</span>
+      <h2 style="margin-top:18px">Start a conversation about your requirement.</h2>
+      <p>
+        Whether you're scoping a contract, preparing an RFP, or evaluating a new vendor
+        relationship — we'd like to hear from you.
+      </p>
+      <div class="contact-card">
+        <div class="row">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 6l9 7 9-7"/></svg>
+          </div>
+          <div>
+            <div class="lbl">Contracts &amp; Inquiries</div>
+            <a class="val" href="mailto:contracts@BlueRidgeServicesGroup.com">contracts@BlueRidgeServicesGroup.com</a>
+          </div>
+        </div>
+        <div class="row">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="11" r="3"/><path d="M19 11c0 6-7 11-7 11s-7-5-7-11a7 7 0 0114 0z"/></svg>
+          </div>
+          <div>
+            <div class="lbl">Operating Region</div>
+            <div class="val">Nationwide service delivery</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div>
+            <div class="lbl">Response Window</div>
+            <div class="val">Within one business day</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="lead-form reveal" id="leadForm" novalidate>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" placeholder="Your full name" required />
+          <span class="err">Please enter your name.</span>
+        </div>
+        <div class="field">
+          <label for="f-org">Organization</label>
+          <input id="f-org" name="organization" type="text" placeholder="Agency, company, or affiliation" />
+          <span class="err">Please enter your organization.</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" placeholder="name@organization.gov" required />
+        <span class="err">Please enter a valid email address.</span>
+      </div>
+      <div class="field">
+        <label for="f-msg">Message</label>
+        <textarea id="f-msg" name="message" rows="5" placeholder="Briefly describe your requirement, contract vehicle, or timing." required></textarea>
+        <span class="err">Please include a brief message.</span>
+      </div>
+      <div class="form-foot">
+        <small>Submissions are routed directly to our contracts inbox. We respond within one business day.</small>
+        <button type="submit" class="btn btn-dark">
+          Send Message
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        Thank you — your message has been received. A member of our team will follow up shortly at the email you provided.
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="container">
+    <div class="foot-top">
+      <div>
+        <a href="#top" class="foot-brand">
+          <img src="assets/blue-ridge-logo.png" alt="" />
+          <div class="wm">
+            <b>Blue Ridge Services Group LLC</b>
+            <span>Operational Service Solutions</span>
+          </div>
+        </a>
+        <p class="foot-tag">
+          Dependable service solutions for government agencies, municipalities, commercial
+          organizations, and infrastructure operations.
+        </p>
+      </div>
+      <div class="foot-col">
+        <h5>Navigate</h5>
+        <a href="#services">Services</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>Reach Us</h5>
+        <a href="mailto:contracts@BlueRidgeServicesGroup.com">contracts@BlueRidgeServicesGroup.com</a>
+        <a href="#contact">Submit an Inquiry</a>
+        <a href="#capabilities">Request Capabilities Brief</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© <span id="yr">2026</span> Blue Ridge Services Group LLC. All Rights Reserved.</div>
+      <div class="codes">
+        <b>NAICS</b> Multi-Sector · <b>UEI</b> Available on Request · <b>SAM.gov</b> Ready
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // mobile menu (lightweight: scroll to anchor list)
+  document.querySelector('.menu-toggle').addEventListener('click', () => {
+    document.getElementById('services').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // header CTA label swap on small
+  const cta = document.querySelector('.header-cta');
+  const ctaT = cta.querySelector('.t');
+  const ctaM = cta.querySelector('.m');
+  const syncCta = () => {
+    if (window.innerWidth < 1000) { ctaT.style.display = 'none'; ctaM.style.display = 'inline'; }
+    else { ctaT.style.display = 'inline'; ctaM.style.display = 'none'; }
+  };
+  syncCta();
+  window.addEventListener('resize', syncCta);
+
+  // form validation
+  const form = document.getElementById('leadForm');
+  const success = document.getElementById('formSuccess');
+  function setInvalid(input, invalid) {
+    const field = input.closest('.field');
+    field.classList.toggle('invalid', invalid);
+  }
+  function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.elements['name'];
+    const email = form.elements['email'];
+    const msg = form.elements['message'];
+    const okName = name.value.trim().length > 1;
+    const okEmail = validateEmail(email.value);
+    const okMsg = msg.value.trim().length > 4;
+    setInvalid(name, !okName);
+    setInvalid(email, !okEmail);
+    setInvalid(msg, !okMsg);
+    if (okName && okEmail && okMsg) {
+      success.classList.add('show');
+      form.querySelector('button[type=submit]').textContent = 'Sent';
+      setTimeout(() => {
+        form.reset();
+        success.classList.remove('show');
+        const btn = form.querySelector('button[type=submit]');
+        btn.innerHTML = 'Send Message <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+      }, 4200);
+    }
+  });
+  // clear invalid as user types
+  form.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', () => el.closest('.field').classList.remove('invalid'));
+  });
+</script>
+
+</body>
+</html>
